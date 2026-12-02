@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Hazem Saed — Java Backend Developer specializing in Spring Boot, Microservices, Kafka, PostgreSQL, Redis, and Docker." />
   <meta name="theme-color" content="#1E120D" />
-  
+
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Hazem Saed — Java Backend Developer" />
@@ -18,87 +18,215 @@
   <title>Hazem Saed — Java Backend Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('hazem-theme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+      document.documentElement.classList.add('js-ready');
+    })();
+  </script>
 </head>
 <body>
-  <div class="noise"></div>
-  <canvas id="canvas-bg"></canvas>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Hazem Saed home" style="display: inline-flex; align-items: center; gap: 6px;">
-      Hazem<span style="color: var(--accent);">.java</span> 
-      <svg class="coffee-icon" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-    </a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="#work">// Work</a>
-      <a href="#about">// About</a>
-      <a href="#stack">// Stack</a>
-      <a href="#contact">// Contact</a>
-    </nav>
-    <a class="cv-link" href="https://drive.google.com/drive/folders/1mhll8iOAFVdzQQ1HpDI4kMwrpl8SI6bU?usp=drive_link" target="_blank" rel="noreferrer">public void getCV() ↗</a>
+  <header class="site-header-wrap" id="site-header">
+    <div class="site-header">
+      <a class="brand" href="#top" aria-label="Hazem Saed home">
+        <span class="brand-mark">
+          <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        </span>
+        <span>Hazem<span class="brand-ext">.java</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#work" data-nav="work"><span class="nav-slash">//</span> Work</a>
+        <a href="#about" data-nav="about"><span class="nav-slash">//</span> About</a>
+        <a href="#stack" data-nav="stack"><span class="nav-slash">//</span> Stack</a>
+        <a href="#contact" data-nav="contact"><span class="nav-slash">//</span> Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle Latte or Espresso theme" title="Switch Latte / Espresso theme">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          </span>
+          <span class="theme-label" id="theme-label">Espresso</span>
+        </button>
+
+        <a class="cv-link" href="https://drive.google.com/drive/folders/1mhll8iOAFVdzQQ1HpDI4kMwrpl8SI6bU?usp=drive_link" target="_blank" rel="noreferrer">
+          getCV() <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
   </header>
 
   <main id="top">
+    <!-- 01 / HERO -->
     <section class="hero shell">
       <div class="hero-copy">
-        <div class="eyebrow reveal">JAVA BACKEND DEVELOPER · CAIRO, EGYPT</div>
-        
-        <div class="ide-window reveal delay-1">
+        <div class="eyebrow-pill reveal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>JAVA BACKEND DEVELOPER · CAIRO, EGYPT</span>
+        </div>
+
+        <h1 class="hero-title reveal delay-1">
+          Hazem Saed<span class="accent-dot">.</span>
+        </h1>
+        <p class="hero-subtitle reveal delay-1">
+          Engineering resilient <strong>Java &amp; Spring Boot</strong> backends, event-driven microservices, and hardened APIs built to scale cleanly.
+        </p>
+
+        <!-- Interactive IntelliJ-Inspired IDE -->
+        <div class="ide-window reveal delay-2" aria-label="Interactive Java code preview">
           <div class="ide-header">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="ide-title">Hazem.java</span>
+            <div class="ide-dots" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+
+            <div class="ide-tabs" role="tablist" aria-label="IDE files">
+              <button class="ide-tab active" type="button" role="tab" aria-selected="true" data-file="java">
+                <span class="tab-badge java">J</span> Hazem.java
+              </button>
+              <button class="ide-tab" type="button" role="tab" aria-selected="false" data-file="yaml">
+                <span class="tab-badge yaml">Y</span> application.yml
+              </button>
+              <button class="ide-tab" type="button" role="tab" aria-selected="false" data-file="json">
+                <span class="tab-badge json">{}</span> stack.json
+              </button>
+            </div>
+
+            <button id="ide-run-btn" class="ide-run-btn" type="button" title="Run Spring Boot preview">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Run</span>
+            </button>
           </div>
-          <div class="ide-content">
-            <pre><code id="typewriter-code"></code><span class="cursor"></span></pre>
+
+          <div class="ide-body">
+            <div class="ide-gutter" id="ide-gutter" aria-hidden="true"></div>
+            <div class="ide-content">
+              <pre><code id="typewriter-code"></code><span class="cursor" id="ide-cursor"></span></pre>
+            </div>
+          </div>
+
+          <div class="ide-console" id="ide-console" hidden>
+            <div class="ide-console-bar">
+              <span class="console-title">
+                <span class="console-status-dot"></span>
+                Run: HazemApplication
+              </span>
+              <button id="ide-console-close" class="console-close" type="button" aria-label="Close console">×</button>
+            </div>
+            <pre class="ide-console-output" id="ide-console-output"></pre>
+          </div>
+
+          <div class="ide-statusbar">
+            <div class="ide-status-left">
+              <span class="status-branch">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                main
+              </span>
+              <span>Spring Boot 3.4</span>
+            </div>
+            <div class="ide-status-right">
+              <span>Java 21 LTS</span>
+              <span>UTF-8</span>
+            </div>
           </div>
         </div>
 
         <div class="hero-actions reveal delay-3">
-          <a class="button primary" href="#work">compileAndRun() ↓</a>
+          <a class="button primary" href="#work">
+            <span>Explore Projects</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
           <a class="button ghost" href="#contact">System.contact()</a>
+          <div class="hero-socials">
+            <a href="https://github.com/7azem512" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/hazem-saed-36092525a" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+          </div>
         </div>
 
         <div class="hero-meta reveal delay-3">
-          <div><span>Focus</span><strong>Spring Boot · Security · Microservices</strong></div>
-          <div><span>Open to</span><strong>Backend opportunities</strong></div>
+          <div>
+            <span>Core Stack</span>
+            <strong>Java 21 · Spring Boot · Kafka · Redis</strong>
+          </div>
+          <div>
+            <span>Status</span>
+            <strong>Open to Backend Engineering Roles</strong>
+          </div>
         </div>
       </div>
 
-      <figure class="portrait-wrap reveal delay-2">
-        <div class="portrait-tag">// PROFILE.JPG</div>
-        <img src="assets/hazem-saed.jpg" alt="Portrait of Hazem Saed" class="portrait" />
+      <!-- Clean Editorial Portrait with Subtle Rotating Border Beam -->
+      <figure class="portrait-frame reveal delay-2">
+        <div class="portrait-beam-glow" aria-hidden="true"></div>
+        <div class="portrait-beam-ring">
+          <div class="portrait-inner">
+            <div class="portrait-tag">
+              <span class="tag-dot" aria-hidden="true"></span>
+              // HAZEM_SAED.JPG
+            </div>
+            <img src="assets/hazem-saed.jpg" alt="Portrait of Hazem Saed" class="portrait" />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <figcaption class="portrait-badge">
+              <div class="portrait-badge-top">
+                <span class="status-live-dot" aria-hidden="true"></span>
+                <span>Available for Hire</span>
+              </div>
+              <div class="portrait-badge-sub">Java Backend · Microservices · Cairo</div>
+            </figcaption>
+          </div>
+        </div>
       </figure>
     </section>
 
+    <!-- MARQUEE -->
     <section class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-item">
-          JAVA <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          SPRING BOOT <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          MICROSERVICES <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          KAFKA <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          POSTGRESQL <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          REDIS <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          DOCKER <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          KEYCLOAK <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          CLEAN ARCHITECTURE <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>JAVA 21</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>SPRING BOOT 3</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>MICROSERVICES</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>APACHE KAFKA</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>POSTGRESQL</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>REDIS</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>DOCKER</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>KEYCLOAK</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>CLEAN ARCHITECTURE</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
         </div>
-        <!-- Duplicate for infinite scroll -->
+        <!-- Duplicate for seamless infinite loop -->
         <div class="marquee-item" aria-hidden="true">
-          JAVA <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          SPRING BOOT <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          MICROSERVICES <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          KAFKA <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          POSTGRESQL <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          REDIS <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          DOCKER <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          KEYCLOAK <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-          CLEAN ARCHITECTURE <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>JAVA 21</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>SPRING BOOT 3</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>MICROSERVICES</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>APACHE KAFKA</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>POSTGRESQL</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>REDIS</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>DOCKER</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>KEYCLOAK</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>CLEAN ARCHITECTURE</span> <svg class="coffee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
         </div>
       </div>
     </section>
 
+    <!-- 02 / SELECTED WORK -->
     <section id="work" class="section shell">
       <div class="section-head reveal">
         <p>02 / SELECTED WORK</p>
@@ -106,20 +234,41 @@
       </div>
 
       <div class="projects-grid">
-        <!-- 01 EventHub -->
-        <article class="project-card reveal">
-          <div class="project-index">01</div>
+        <!-- 01 EventHub (Flagship) -->
+        <article class="project-card project-featured spotlight-card reveal">
+          <div class="project-index-col">
+            <span class="project-index">01</span>
+            <span class="featured-pill">FLAGSHIP</span>
+          </div>
           <div class="project-main">
             <div class="project-topline">
               <h3>EventHub</h3>
               <div class="project-actions">
-                <span>Distributed Platform</span>
+                <span class="project-domain">Distributed Platform</span>
                 <a class="repo-button" href="https://github.com/7azem512/EventHub" target="_blank" rel="noreferrer">View Repo ↗</a>
               </div>
             </div>
             <p class="project-lead">
-              A distributed event management and ticketing platform built with a microservices architecture.
+              A distributed event management and ticketing platform built with a fault-tolerant microservices architecture.
             </p>
+
+            <div class="project-metrics">
+              <div class="metric-chip"><strong>5</strong><span>Decoupled Services</span></div>
+              <div class="metric-chip"><strong>0</strong><span>Ticket Overselling</span></div>
+              <div class="metric-chip"><strong>Outbox</strong><span>Guaranteed Kafka Events</span></div>
+            </div>
+
+            <!-- Compact System Architecture Blueprint -->
+            <div class="project-blueprint" aria-label="EventHub system flow">
+              <div class="bp-step"><span class="bp-kicker">Entry</span>API Gateway + Keycloak</div>
+              <span class="bp-link" aria-hidden="true"></span>
+              <div class="bp-step"><span class="bp-kicker">Concurrency</span>Redis Atomic Holds</div>
+              <span class="bp-link" aria-hidden="true"></span>
+              <div class="bp-step"><span class="bp-kicker">Messaging</span>Kafka + Outbox</div>
+              <span class="bp-link" aria-hidden="true"></span>
+              <div class="bp-step"><span class="bp-kicker">Telemetry</span>Prometheus + OTel</div>
+            </div>
+
             <div class="project-details">
               <div>
                 <span class="label">Challenge</span>
@@ -127,7 +276,7 @@
               </div>
               <div>
                 <span class="label">What I built</span>
-                <p>Architected 5 decoupled microservices with database-per-service. Enforced zero overselling via Redis-backed atomic reservation holds. Implemented guaranteed event delivery with Apache Kafka and Outbox pattern. Added full observability.</p>
+                <p>Architected 5 decoupled microservices with database-per-service. Enforced zero overselling via Redis-backed atomic reservation holds. Implemented guaranteed event delivery with Apache Kafka and Outbox pattern, backed by full observability.</p>
               </div>
             </div>
             <div class="tags">
@@ -137,19 +286,28 @@
         </article>
 
         <!-- 02 EduNest -->
-        <article class="project-card reveal">
-          <div class="project-index">02</div>
+        <article class="project-card spotlight-card reveal">
+          <div class="project-index-col">
+            <span class="project-index">02</span>
+          </div>
           <div class="project-main">
             <div class="project-topline">
               <h3>EduNest</h3>
               <div class="project-actions">
-                <span>Mentorship Platform</span>
+                <span class="project-domain">Mentorship Platform</span>
                 <a class="repo-button" href="https://github.com/7azem512/EduNest" target="_blank" rel="noreferrer">View Repo ↗</a>
               </div>
             </div>
             <p class="project-lead">
               Backend for a mentorship and interactive learning platform with real-time communication.
             </p>
+
+            <div class="project-metrics">
+              <div class="metric-chip"><strong>6+</strong><span>Business Domains</span></div>
+              <div class="metric-chip"><strong>Live</strong><span>Bidirectional WebSockets</span></div>
+              <div class="metric-chip"><strong>RBAC</strong><span>JWT Role Security</span></div>
+            </div>
+
             <div class="project-details">
               <div>
                 <span class="label">Scope</span>
@@ -167,19 +325,28 @@
         </article>
 
         <!-- 03 FitLink -->
-        <article class="project-card reveal">
-          <div class="project-index">03</div>
+        <article class="project-card spotlight-card reveal">
+          <div class="project-index-col">
+            <span class="project-index">03</span>
+          </div>
           <div class="project-main">
             <div class="project-topline">
               <h3>FitLink</h3>
               <div class="project-actions">
-                <span>Health & Coaching</span>
+                <span class="project-domain">Health &amp; Coaching</span>
                 <a class="repo-button" href="https://github.com/7azem512/FitLink" target="_blank" rel="noreferrer">View Repo ↗</a>
               </div>
             </div>
             <p class="project-lead">
               A secure multi-role fitness platform backend connecting trainees, coaches, and gyms.
             </p>
+
+            <div class="project-metrics">
+              <div class="metric-chip"><strong>OAuth2</strong><span>JWT Token Rotation</span></div>
+              <div class="metric-chip"><strong>S3</strong><span>Cloud Media Storage</span></div>
+              <div class="metric-chip"><strong>CI/CD</strong><span>GitHub Actions</span></div>
+            </div>
+
             <div class="project-details">
               <div>
                 <span class="label">Challenge</span>
@@ -197,19 +364,28 @@
         </article>
 
         <!-- 04 Bank API -->
-        <article class="project-card reveal">
-          <div class="project-index">04</div>
+        <article class="project-card spotlight-card reveal">
+          <div class="project-index-col">
+            <span class="project-index">04</span>
+          </div>
           <div class="project-main">
             <div class="project-topline">
               <h3>Bank API</h3>
               <div class="project-actions">
-                <span>Banking Engine</span>
+                <span class="project-domain">Banking Engine</span>
                 <a class="repo-button" href="https://github.com/7azem512/BankApi" target="_blank" rel="noreferrer">View Repo ↗</a>
               </div>
             </div>
             <p class="project-lead">
               A core banking REST API focused on secure account operations and financial transactions.
             </p>
+
+            <div class="project-metrics">
+              <div class="metric-chip"><strong>ACID</strong><span>Atomic Transfers</span></div>
+              <div class="metric-chip"><strong>Audit</strong><span>Transaction History</span></div>
+              <div class="metric-chip"><strong>PDF</strong><span>Auto Bank Statements</span></div>
+            </div>
+
             <div class="project-details">
               <div>
                 <span class="label">Core features</span>
@@ -228,12 +404,31 @@
       </div>
     </section>
 
+    <!-- 03 / ABOUT -->
     <section id="about" class="section section-dark">
       <div class="shell about-grid">
-        <div class="section-head light reveal">
-          <p>03 / ABOUT</p>
-          <h2>I care about the parts users never see.</h2>
+        <div class="about-left reveal">
+          <div class="section-head light">
+            <p>03 / ABOUT</p>
+            <h2>I care about the parts users never see.</h2>
+          </div>
+
+          <div class="about-spec-card">
+            <div class="spec-row">
+              <span class="spec-key">Education</span>
+              <span class="spec-val">B.Sc. Computer Science<small>Menoufia University · Class of 2026</small></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Base</span>
+              <span class="spec-val">Cairo, Egypt<small>Available for on-site, hybrid &amp; remote</small></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Brewing</span>
+              <span class="spec-val">Distributed Systems<small>Spring Cloud · Kafka · Observability</small></span>
+            </div>
+          </div>
         </div>
+
         <div class="about-copy reveal delay-1">
           <p class="big-copy">
             Authentication flows. Error contracts. Data integrity. Clear boundaries.
@@ -248,14 +443,35 @@
             I’m currently deepening my experience in microservices (Spring Cloud, Kafka) while keeping
             the same principle: complexity should earn its place.
           </p>
+
+          <div class="principles-grid">
+            <div class="principle-item">
+              <span class="principle-num">01</span>
+              <strong>Security First</strong>
+              <p>Zero-trust endpoints, RBAC boundaries, and hardened token lifecycles.</p>
+            </div>
+            <div class="principle-item">
+              <span class="principle-num">02</span>
+              <strong>Data Integrity</strong>
+              <p>Atomic locks, ACID guarantees, and zero-loss event delivery.</p>
+            </div>
+            <div class="principle-item">
+              <span class="principle-num">03</span>
+              <strong>Earned Complexity</strong>
+              <p>Clean, readable Java architectures before premature abstraction.</p>
+            </div>
+          </div>
+
           <div class="about-links">
             <a href="https://github.com/7azem512" target="_blank" rel="noreferrer">GitHub ↗</a>
             <a href="https://linkedin.com/in/hazem-saed-36092525a" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://drive.google.com/drive/folders/1mhll8iOAFVdzQQ1HpDI4kMwrpl8SI6bU?usp=drive_link" target="_blank" rel="noreferrer">Resume / CV ↗</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 04 / TOOLKIT -->
     <section id="stack" class="section shell">
       <div class="section-head reveal">
         <p>04 / TOOLKIT</p>
@@ -264,7 +480,7 @@
 
       <div class="bento-grid">
         <!-- 1. Microservices (Featured Large) -->
-        <div class="bento-item bento-large reveal">
+        <div class="bento-item bento-large spotlight-card reveal">
           <span class="bento-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="6" height="6" rx="1"/>
@@ -274,16 +490,16 @@
               <path d="M12 13v3"/>
             </svg>
           </span>
-          <h3>Microservices & Distributed Systems</h3>
+          <h3>Microservices &amp; Distributed Systems</h3>
           <p class="bento-desc">Architecting decoupled, highly resilient services built for fault-tolerance, zero message loss, and horizontal scalability.</p>
           <ul class="bento-features">
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Event-driven messaging & Transactional Outbox pattern via Kafka.</span>
+              <span>Event-driven messaging &amp; Transactional Outbox pattern via Kafka.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Dynamic routing, Eureka discovery, & Resilience4j circuit breakers.</span>
+              <span>Dynamic routing, Eureka discovery, &amp; Resilience4j circuit breakers.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -292,25 +508,25 @@
           </ul>
           <div class="arch-flow">
             <div class="arch-node"><span class="arch-badge">Gateway</span>Spring Cloud</div>
-            <div class="arch-arrow">➔</div>
+            <div class="arch-arrow" aria-hidden="true"><span class="flow-pulse"></span></div>
             <div class="arch-node"><span class="arch-badge">Discovery</span>Eureka</div>
-            <div class="arch-arrow">➔</div>
+            <div class="arch-arrow" aria-hidden="true"><span class="flow-pulse delay-p1"></span></div>
             <div class="arch-node"><span class="arch-badge">Broker</span>Kafka + Outbox</div>
-            <div class="arch-arrow">➔</div>
+            <div class="arch-arrow" aria-hidden="true"><span class="flow-pulse delay-p2"></span></div>
             <div class="arch-node"><span class="arch-badge">Fault</span>Resilience4j</div>
           </div>
           <div class="bento-tags">
             <span>Spring Cloud</span>
             <span>Apache Kafka</span>
             <span>Resilience4j</span>
-            <span>Gateway & Eureka</span>
+            <span>Gateway &amp; Eureka</span>
             <span>Outbox Pattern</span>
             <span>Docker</span>
           </div>
         </div>
-        
+
         <!-- 2. Core Backend -->
-        <div class="bento-item reveal delay-1">
+        <div class="bento-item spotlight-card reveal delay-1">
           <span class="bento-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
@@ -318,7 +534,7 @@
               <path d="m22 17.5-9.58 4.37a2 2 0 0 1-1.66 0L2 17.5"/>
             </svg>
           </span>
-          <h3>Core Backend & Architecture</h3>
+          <h3>Core Backend &amp; Architecture</h3>
           <p class="bento-desc">Clean, layered architectures with strict adherence to SOLID principles, design patterns, and idiomatic modern Java.</p>
           <div class="bento-tags">
             <span>Java 17/21</span>
@@ -329,16 +545,16 @@
             <span>AOP</span>
           </div>
         </div>
-        
+
         <!-- 3. Security -->
-        <div class="bento-item reveal delay-2">
+        <div class="bento-item spotlight-card reveal delay-2">
           <span class="bento-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
               <path d="m9 12 2 2 4-4"/>
             </svg>
           </span>
-          <h3>Security & Identity (IAM)</h3>
+          <h3>Security &amp; Identity (IAM)</h3>
           <p class="bento-desc">Production-grade authentication protocols, fine-grained RBAC authorization, and hardened REST endpoints against zero-day threats.</p>
           <div class="bento-tags">
             <span>Keycloak</span>
@@ -351,7 +567,7 @@
         </div>
 
         <!-- 4. Data & Storage -->
-        <div class="bento-item reveal">
+        <div class="bento-item spotlight-card reveal">
           <span class="bento-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <ellipse cx="12" cy="5" rx="9" ry="3"/>
@@ -359,7 +575,7 @@
               <path d="M3 12A9 3 0 0 0 21 12"/>
             </svg>
           </span>
-          <h3>Data Persistence & Caching</h3>
+          <h3>Data Persistence &amp; Caching</h3>
           <p class="bento-desc">Relational ACID transactions, atomic lock execution preventing race conditions, and scalable S3-compatible cloud storage.</p>
           <div class="bento-tags">
             <span>PostgreSQL</span>
@@ -372,13 +588,13 @@
         </div>
 
         <!-- 5. DevOps & Observability -->
-        <div class="bento-item reveal delay-1">
+        <div class="bento-item spotlight-card reveal delay-1">
           <span class="bento-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
             </svg>
           </span>
-          <h3>DevOps, CI/CD & Observability</h3>
+          <h3>DevOps, CI/CD &amp; Observability</h3>
           <p class="bento-desc">Automated build and testing pipelines, containerized orchestration, and full distributed tracing across microservice boundaries.</p>
           <div class="bento-tags">
             <span>Docker</span>
@@ -394,28 +610,29 @@
       </div>
     </section>
 
+    <!-- 05 / CONTACT -->
     <section id="contact" class="contact section-dark">
       <div class="shell contact-inner reveal">
         <p class="contact-kicker">05 / CONTACT</p>
         <h2>Have a backend problem<br />worth solving?</h2>
+        <p class="contact-sub">Available for Java / Spring Boot roles, backend consulting, and distributed systems engineering.</p>
+
         <div class="contact-actions-row">
-          <div class="email-copy-wrap">
-            <button id="copy-email-btn" class="contact-email" aria-label="Copy email address" title="Click to copy email">
-              hazemsaed512@gmail.com
-              <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
-            <span id="copy-toast" class="copy-toast">Copied to clipboard! ✓</span>
-          </div>
+          <button id="copy-email-btn" class="contact-email" type="button" aria-label="Copy email address" title="Click to copy email">
+            <span>hazemsaed512@gmail.com</span>
+            <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
 
           <a class="whatsapp-btn" href="https://wa.me/201278485228" target="_blank" rel="noreferrer">
-            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
             </svg>
             WhatsApp
           </a>
         </div>
+
         <div class="contact-bottom">
-          <span>Hazem Saed · Java Backend Developer</span>
+          <span>Hazem Saed · Java Backend Developer · Cairo, Egypt</span>
           <div>
             <a href="https://github.com/7azem512" target="_blank" rel="noreferrer">GitHub</a>
             <a href="https://linkedin.com/in/hazem-saed-36092525a" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -426,6 +643,20 @@
       </div>
     </section>
   </main>
+
+  <!-- Mobile Floating Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#stack" data-nav="stack">Stack</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+
+  <!-- Global Floating Toast (Never overlaps buttons) -->
+  <div id="copy-toast" class="global-toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span>Email copied: hazemsaed512@gmail.com</span>
+  </div>
 
   <script src="script.js"></script>
 </body>
